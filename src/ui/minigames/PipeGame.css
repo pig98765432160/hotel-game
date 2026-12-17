@@ -1,0 +1,28 @@
+.mg-pipe-root { position: absolute; inset: 0; }
+.mg-pipe-svg { display: block; width: 100%; height: 100%; }
+.mg-pipe-tile { cursor: pointer; }
+.mg-pipe-tile:hover .mg-pipe-bg { fill: #1e3242; }
+.mg-pipe-solved .mg-pipe-tile { cursor: default; }
+.mg-pipe-solved .mg-pipe-tile:hover .mg-pipe-bg { fill: #172734; }
+.mg-pipe-rot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.16s ease-out;
+}
+.mg-pipe-water { transition: stroke 0.2s, fill 0.2s; }
+.mg-pipe-drop { animation: mg-pipe-drip 1.1s ease-in infinite; }
+.mg-pipe-solved .mg-pipe-drop { animation: none; opacity: 0; }
+@keyframes mg-pipe-drip {
+  0% { transform: translateY(0) scale(0.4); opacity: 0; }
+  20% { transform: translateY(0) scale(1); opacity: 1; }
+  85% { transform: translateY(46px) scale(1); opacity: 1; }
+  100% { transform: translateY(52px) scale(1); opacity: 0; }
+}
+.mg-pipe-flash { animation: mg-pipe-flash 0.6s ease-out forwards; pointer-events: none; }
+@keyframes mg-pipe-flash {
+  0% { opacity: 0; transform: scale(0.7); }
+  40% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.mg-pipe-drain-glow { animation: mg-pipe-pulse 0.5s ease-in-out infinite alternate; }
+@keyframes mg-pipe-pulse { from { opacity: 0.35; } to { opacity: 0.9; } }

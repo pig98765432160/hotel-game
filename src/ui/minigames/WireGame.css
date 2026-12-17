@@ -1,0 +1,30 @@
+.mg-wire-root { position: absolute; inset: 0; touch-action: none; }
+.mg-wire-svg { display: block; width: 100%; height: 100%; }
+.mg-wire-plug { cursor: grab; }
+.mg-wire-plug:hover .mg-wire-plug-body { filter: brightness(1.15); }
+.mg-wire-plug.mg-wire-done { cursor: default; }
+.mg-wire-dragging, .mg-wire-dragging .mg-wire-plug { cursor: grabbing; }
+.mg-wire-term-hot { animation: mg-wire-hot 0.5s ease-in-out infinite alternate; }
+@keyframes mg-wire-hot { from { opacity: 0.25; } to { opacity: 0.8; } }
+.mg-wire-bad { animation: mg-wire-bad 0.45s ease-out forwards; pointer-events: none; }
+@keyframes mg-wire-bad {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+.mg-wire-shake { animation: mg-wire-shake 0.35s ease-in-out; }
+@keyframes mg-wire-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+.mg-wire-glass { transition: fill 0.35s ease-out; }
+.mg-wire-rays { opacity: 0; transition: opacity 0.4s ease-out; }
+.mg-wire-lit .mg-wire-rays { opacity: 1; animation: mg-wire-rays 0.9s ease-in-out infinite alternate; }
+@keyframes mg-wire-rays { from { opacity: 0.6; } to { opacity: 1; } }
+.mg-wire-flash { animation: mg-wire-pop 0.5s ease-out forwards; pointer-events: none; }
+@keyframes mg-wire-pop {
+  0% { opacity: 0; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}

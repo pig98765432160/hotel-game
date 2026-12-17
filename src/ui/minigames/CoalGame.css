@@ -1,0 +1,73 @@
+.mg-coal-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.mg-coal-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mg-coal-piece {
+  cursor: pointer;
+}
+.mg-coal-grill {
+  transform-box: view-box;
+  transform-origin: 320px 200px;
+}
+.mg-coal-grill.mg-coal-lift {
+  animation: mg-coal-lift 1.3s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+@keyframes mg-coal-lift {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  25% { transform: translate(0, -14px) scale(1.06) rotate(-2deg); }
+  45% { transform: translate(0, -22px) scale(1.08) rotate(2deg); }
+  100% { transform: translate(0, -460px) scale(1.12) rotate(-4deg); }
+}
+.mg-coal-shake {
+  animation: mg-coal-shake 0.4s linear;
+}
+@keyframes mg-coal-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5px, 2px); }
+  40% { transform: translate(5px, -2px); }
+  60% { transform: translate(-3px, -1px); }
+  80% { transform: translate(3px, 1px); }
+}
+.mg-coal-msg {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  padding: 8px 24px;
+  border-radius: 14px;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.mg-coal-msg-bad {
+  background: #fff1e6;
+  color: #d9480f;
+  box-shadow: 0 6px 0 #ff922b, 0 10px 24px rgba(0, 0, 0, 0.4);
+  animation: mg-coal-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mg-coal-msg-win {
+  background: #ffffff;
+  color: #c92a2a;
+  border: 4px solid #c92a2a;
+  font-size: 40px;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  animation: mg-coal-stamp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes mg-coal-pop {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+@keyframes mg-coal-stamp {
+  0% { transform: translate(-50%, -50%) rotate(-8deg) scale(2.2); opacity: 0; }
+  100% { transform: translate(-50%, -50%) rotate(-8deg) scale(1); opacity: 1; }
+}
